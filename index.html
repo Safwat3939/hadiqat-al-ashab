@@ -783,7 +783,7 @@ function renderSettings(){
  try{nameInput.value=localStorage.getItem("ropely-player-name")||""}catch(e){}
  nameInput.onchange=function(){try{localStorage.setItem("ropely-player-name",nameInput.value.trim())}catch(e){}restoreName()};
  card.appendChild(row(L[lang].name,nameInput));
- var versionName=(window.__ropelyVersion&&window.__ropelyVersion.name)||"1.7";
+ var versionName=(window.__ropelyVersion&&window.__ropelyVersion.name)||"1.8";
  var versionControl;
  if(platform==="itch"||platform==="crazygames"){versionControl=el("span",versionName,"font-weight:900;color:#475569")}
  else{
@@ -1050,7 +1050,7 @@ window.__ropelyNormalizeCode=normalizeCode;
 
 <script id="ropely-update-check">
 (function(){"use strict";
-window.__ropelyVersion={code:8,name:"1.7"};
+window.__ropelyVersion={code:9,name:"1.8"};
 var shown=false,checking=null,lastCheck=0,retryTimer=0,pendingRemote=null;
 function lang(){return window.__ropelyLang==="ar"?"ar":"en"}
 function platform(){return window.__ropelyPlatform||((window.RopelyAndroid||/ROPELYAndroid/.test(navigator.userAgent||"")||location.protocol==="file:")?"android":"web")}
@@ -1078,23 +1078,56 @@ function show(remote,force){
  var row=document.createElement("div");row.style.cssText="display:flex;gap:8px;justify-content:center;margin-top:9px";
  var upd=document.createElement("button");upd.type="button";upd.textContent=ar?"حدّث الآن":"Update now";
  upd.style.cssText="min-height:42px;border:2px solid #263238;border-radius:999px;background:#22c55e;color:#fff;padding:7px 16px;font-weight:900;cursor:pointer";
+ var downloadPoll=null,downloadId=0,downloadStartedAt=0,lastProgressAt=0,lastBytes=-1,installTried=false;
+ function stopDownloadPoll(){if(downloadPoll){clearInterval(downloadPoll);downloadPoll=null}}
+ function downloadFailed(){
+   stopDownloadPoll();
+   try{if(downloadId&&window.RopelyAndroid&&window.RopelyAndroid.cancelUpdate)window.RopelyAndroid.cancelUpdate(downloadId)}catch(e){}
+   downloadId=0;installTried=false;
+   msg.textContent=ar?"التنزيل وقف أو فشل — جرّب تاني":"Download stopped or failed — try again";
+   upd.disabled=false;upd.textContent=ar?"جرّب تاني":"Retry";
+ }
+ function downloadReady(){
+   stopDownloadPoll();
+   msg.textContent=ar?"التنزيل خلص — دوس تثبيت":"Download complete — tap Install";
+   upd.disabled=false;upd.textContent=ar?"تثبيت":"Install";
+   if(!installTried){installTried=true;setTimeout(function(){try{var r=downloadId&&window.RopelyAndroid&&window.RopelyAndroid.installUpdate?window.RopelyAndroid.installUpdate(downloadId):"";if(r==="permission")msg.textContent=ar?"اسمح بالتثبيت من ROPELY وارجع دوس تثبيت":"Allow installs from ROPELY, then tap Install"}catch(e){}},350)}
+ }
+ function pollDownload(){
+   if(!downloadId||!window.RopelyAndroid||typeof window.RopelyAndroid.getUpdateStatus!=="function"){downloadFailed();return}
+   var st=null;try{st=JSON.parse(window.RopelyAndroid.getUpdateStatus(downloadId))}catch(e){}
+   if(!st){downloadFailed();return}
+   var now=Date.now(),bytes=Number(st.bytes||0),total=Number(st.total||0);
+   if(bytes!==lastBytes){lastBytes=bytes;lastProgressAt=now}
+   if(st.state==="successful"){downloadReady();return}
+   if(st.state==="failed"||st.state==="missing"){downloadFailed();return}
+   if(now-downloadStartedAt>180000||now-lastProgressAt>90000){downloadFailed();return}
+   var pct=total>0?Math.max(0,Math.min(100,Math.floor(bytes*100/total))):0;
+   msg.textContent=(ar?"جارٍ تنزيل التحديث… ":"Downloading update… ")+(total>0?pct+"%":"");
+   upd.textContent=(ar?"جارٍ التنزيل… ":"Downloading… ")+(total>0?pct+"%":"");
+ }
  upd.onclick=function(){
    if(platform()==="android"){
+    if(downloadId&&upd.textContent===(ar?"تثبيت":"Install")){
+      var result="";try{result=window.RopelyAndroid.installUpdate(downloadId)}catch(e){}
+      if(result==="permission"){msg.textContent=ar?"اسمح بالتثبيت من ROPELY وارجع دوس تثبيت":"Allow installs from ROPELY, then tap Install"}
+      else if(result!=="opened"&&result!==true){msg.textContent=ar?"معرفناش نفتح المثبت — جرّب تاني":"Couldn't open installer — try again";upd.textContent=ar?"جرّب تاني":"Retry";downloadId=0}
+      return;
+    }
     var apkUrl="https://ropely.cc.cd/ropely.apk";
     upd.disabled=true;upd.textContent=ar?"جارٍ التنزيل…":"Downloading…";
     msg.textContent=ar?"جارٍ تنزيل التحديث…":"Downloading update…";
-    var started=false;
+    downloadId=0;installTried=false;lastBytes=-1;downloadStartedAt=Date.now();lastProgressAt=downloadStartedAt;
     try{
-     if(window.RopelyAndroid&&typeof window.RopelyAndroid.downloadUpdate==="function")started=!!window.RopelyAndroid.downloadUpdate(apkUrl);
-     else {window.location.href=apkUrl;started=true}
-    }catch(e){started=false}
-    if(started){
-     msg.textContent=ar?"بدأ التنزيل — افتح إشعار التنزيل للتثبيت":"Download started — open the download notification to install";
-     upd.textContent=ar?"بدأ التنزيل":"Downloading…";
-    }else{
-     msg.textContent=ar?"معرفناش ننزّل التحديث":"Couldn't download the update";
-     upd.disabled=false;upd.textContent=ar?"جرّب تاني":"Retry";
-    }
+     if(window.RopelyAndroid&&typeof window.RopelyAndroid.downloadUpdate==="function"){
+       var result=window.RopelyAndroid.downloadUpdate(apkUrl);
+       downloadId=Number(result)||0;
+       if(!downloadId&&result===true){msg.textContent=ar?"بدأ التنزيل — افتح إشعار التنزيل للتثبيت":"Download started — open the download notification to install";upd.textContent=ar?"بدأ التنزيل":"Download started";return}
+     }else {window.location.href=apkUrl;downloadId=-1}
+    }catch(e){downloadId=0}
+    if(downloadId>0){stopDownloadPoll();downloadPoll=setInterval(pollDownload,1000);pollDownload()}
+    else if(downloadId<0){msg.textContent=ar?"بدأ التنزيل — افتح إشعار التنزيل للتثبيت":"Download started — open the download notification to install";upd.textContent=ar?"بدأ التنزيل":"Download started"}
+    else downloadFailed();
     return;
    }
    if("serviceWorker" in navigator){navigator.serviceWorker.getRegistration().then(function(reg){if(reg){reg.update().catch(function(){});if(reg.waiting)reg.waiting.postMessage({type:"SKIP_WAITING"})}setTimeout(function(){location.reload()},600)}).catch(function(){location.reload()})}

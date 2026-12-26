@@ -7,7 +7,7 @@ permalink: /privacy.html
 
 Last updated: December 26, 2026
 
-ROPELY is an online co-op game for 2–5 players. It has no user accounts, ads, analytics, or in-app payments.
+ROPELY is an online co-op game by **SAFWO GAMES** for 2–5 players. It has no user accounts, ads, analytics, or in-app payments.
 
 ## Data stored on your device
 
@@ -31,7 +31,7 @@ ROPELY does not knowingly collect personal information from children. Players sh
 
 ## Contact
 
-For privacy questions, contact the developer through [ropely.cc.cd](https://ropely.cc.cd/).
+For privacy questions, contact **SAFWO GAMES** through [ropely.cc.cd](https://ropely.cc.cd/).
 
 ---
 
@@ -39,7 +39,7 @@ For privacy questions, contact the developer through [ropely.cc.cd](https://rope
 
 آخر تحديث: 26 ديسمبر 2026
 
-ROPELY لعبة تعاون أونلاين من 2 إلى 5 لاعبين. لا توجد حسابات مستخدمين أو إعلانات أو تحليلات أو مدفوعات داخل اللعبة.
+ROPELY لعبة تعاون أونلاين من **SAFWO GAMES** من 2 إلى 5 لاعبين. لا توجد حسابات مستخدمين أو إعلانات أو تحليلات أو مدفوعات داخل اللعبة.
 
 ## البيانات المحفوظة على جهازك
 
@@ -63,4 +63,4 @@ ROPELY لعبة تعاون أونلاين من 2 إلى 5 لاعبين. لا ت�
 
 ## التواصل
 
-لأسئلة الخصوصية تواصل مع المطور عبر [ropely.cc.cd](https://ropely.cc.cd/).
+لأسئلة الخصوصية تواصل مع **SAFWO GAMES** عبر [ropely.cc.cd](https://ropely.cc.cd/).
