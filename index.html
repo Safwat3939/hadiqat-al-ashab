@@ -516,7 +516,7 @@ BROKERS.forEach(function(u){connect(u,0);});
 (function loop(){announceOwn();setTimeout(loop,4000+Math.random()*2000);})();
 setInterval(function(){if(document.querySelector("#root canvas"))return;render();requestDiscovery(false);},1000);
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
-window.__hqPublicRooms={ingest:ingest,validate:validate,rooms:rooms,render:render,announceOwn:announceOwn,requestDiscovery:requestDiscovery,readyClients:readyClients,publicOn:publicOn};
+window.__hqPublicRooms={ingest:ingest,validate:validate,rooms:rooms,render:render,announceOwn:announceOwn,requestDiscovery:requestDiscovery,readyClients:readyClients,publicOn:publicOn,publishTopic:publishTopic};
 })();
 
 </script>
@@ -1056,7 +1056,7 @@ window.__ropelyNormalizeCode=normalizeCode;
 
 <script id="ropely-update-check">
 (function(){"use strict";
-window.__ropelyVersion={code:14,name:"1.0"};
+window.__ropelyVersion={code:15,name:"1.0"};
 var shown=false,checking=null,lastCheck=0,retryTimer=0,pendingRemote=null;
 function lang(){return window.__ropelyLang==="ar"?"ar":"en"}
 function platform(){return window.__ropelyPlatform||((window.RopelyAndroid||/ROPELYAndroid/.test(navigator.userAgent||"")||location.protocol==="file:")?"android":"web")}
@@ -1182,6 +1182,39 @@ setInterval(autoCheck,5*60*1000);
 window.__ropelyCheckUpdate=check;
 window.__ropelyShowUpdate=show;
 window.__ropelyDownloadUpdate=function(){var b=document.querySelector("#ropely-update-bar button");if(b)b.click();return !!b};
+})();
+</script>
+
+<script id="ropely-anonymous-stats">
+(function(){"use strict";
+var TOPIC="hadiqat-al-ashab/v2/stats/presence";
+var raw=new Uint8Array(16);try{crypto.getRandomValues(raw)}catch(e){for(var i=0;i<16;i++)raw[i]=Math.floor(Math.random()*256)}
+function hex(bytes){return Array.from(bytes).map(function(b){return b.toString(16).padStart(2,"0")}).join("")}
+function sha(text){if(crypto&&crypto.subtle&&crypto.subtle.digest)return crypto.subtle.digest("SHA-256",new TextEncoder().encode(text)).then(function(buf){return hex(new Uint8Array(buf)).slice(0,32)});var h1=2166136261,h2=4244635647;for(var i=0;i<text.length;i++){h1=Math.imul(h1^text.charCodeAt(i),16777619);h2=Math.imul(h2^text.charCodeAt(i),1597334677)}return Promise.resolve((h1>>>0).toString(16).padStart(8,"0")+(h2>>>0).toString(16).padStart(8,"0")+(h1^h2>>>0).toString(16).padStart(8,"0")+(h1+h2>>>0).toString(16).padStart(8,"0"))}
+var idPromise=sha("ropely-session:"+hex(raw)),roomCache={key:"",hash:null},lastSent=0,lastState="";
+function publish(payload){try{var pub=window.__hqPublicRooms;if(pub&&pub.publishTopic)return pub.publishTopic(TOPIC,payload)}catch(e){}return 0}
+function send(leave){
+ var now=Date.now();if(!leave&&now-lastSent<5000)return;
+ var xe=window.__hadiqatNet||{},inRoom=!!(xe.code&&(xe.isHost||xe.slot!==null&&xe.slot!==undefined));
+ var status=xe.replica&&xe.replica.status,state=inRoom?(status==="playing"?"playing":"room"):"home";
+ var roomKey=inRoom?String(xe.code)+"|"+String(xe.roomSecret||""):"";
+ var roomPromise;
+ if(!inRoom)roomPromise=Promise.resolve(null);
+ else if(roomCache.key===roomKey&&roomCache.hash)roomPromise=Promise.resolve(roomCache.hash);
+ else roomPromise=sha("ropely-room:"+roomKey).then(function(h){roomCache={key:roomKey,hash:h};return h});
+ Promise.all([idPromise,roomPromise]).then(function(vals){
+  var msg={v:1,id:vals[0],state:state,room:vals[1],ts:Math.floor(Date.now()/1000)};
+  if(leave)msg.leave=1;
+  var payload=JSON.stringify(msg);if(payload.length>256)return;
+  if(publish(payload)>0){lastSent=Date.now();lastState=state+"|"+(vals[1]||"")}
+ }).catch(function(){});
+}
+setTimeout(function(){send(false)},1200);
+setInterval(function(){send(false)},12000);
+document.addEventListener("visibilitychange",function(){if(!document.hidden)send(false)});
+window.addEventListener("online",function(){send(false)});
+window.addEventListener("pagehide",function(){send(true)});
+window.__ropelyStatsPresence={send:send,topic:TOPIC};
 })();
 </script>
 
