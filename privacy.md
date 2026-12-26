@@ -19,7 +19,7 @@ To create and join rooms, gameplay messages pass through public MQTT broker serv
 
 ## Anonymous live statistics
 
-To show approximate live player and room counts, the game sends a temporary random session identifier that is hashed before sending, plus whether that session is in the menu or a room and a hashed room identifier. It does not send your name, email, location, or a persistent tracking identifier for statistics. Presence expires about 40 seconds after the game closes. Counts are approximate and begin when this feature is published.
+To let the game owner see approximate live player and room counts, the game sends a temporary random session identifier that is hashed before sending, plus whether that session is in the menu or a room and a hashed room identifier. This presence signal is encrypted so only the owner's private statistics key can read it; the statistics page is not linked publicly. It does not send your name, email, location, or a persistent tracking identifier for statistics. Presence expires about 40 seconds after the game closes. Counts are approximate and begin when this feature is published. Public room listings remain public by design.
 
 ## Voice chat
 
@@ -55,7 +55,7 @@ ROPELY لعبة تعاون أونلاين من **SAFWO GAMES** من 2 إلى 5 �
 
 ## إحصائيات حية مجهولة
 
-لعرض أعداد تقريبية للاعبين والرومات الآن، ترسل اللعبة معرف جلسة عشوائيًا مؤقتًا بعد تهشيمه، وحالة الجلسة في القائمة أو داخل روم، ومعرف روم مهشّمًا. لا ترسل الإحصائيات اسمك أو إيميلك أو موقعك أو معرف تتبع دائمًا. يختفي الحضور بعد حوالي 40 ثانية من قفل اللعبة، والأعداد تقريبية وتبدأ من نشر الميزة.
+ليعرف صاحب اللعبة أعدادًا تقريبية للاعبين والرومات الآن، ترسل اللعبة معرف جلسة عشوائيًا مؤقتًا بعد تهشيمه، وحالة الجلسة في القائمة أو داخل روم، ومعرف روم مهشّمًا. إشارة الحضور مشفرة بحيث لا يقرأها إلا مفتاح الإحصائيات الخاص بصاحب اللعبة، وصفحة الإحصائيات غير مربوطة علنًا. لا ترسل الإحصائيات اسمك أو إيميلك أو موقعك أو معرف تتبع دائمًا. يختفي الحضور بعد حوالي 40 ثانية من قفل اللعبة، والأعداد تقريبية وتبدأ من نشر الميزة. قوائم الرومات العامة تظل عامة بطبيعتها.
 
 ## الصوت
 

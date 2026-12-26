@@ -1187,11 +1187,35 @@ window.__ropelyDownloadUpdate=function(){var b=document.querySelector("#ropely-u
 
 <script id="ropely-anonymous-stats">
 (function(){"use strict";
-var TOPIC="hadiqat-al-ashab/v2/stats/presence";
+/* Presence is encrypted to the owner's stats public key. The private key is
+   only in the owner's private stats link/local storage, never in the game. */
+var TOPIC="hadiqat-al-ashab/v3/p/9c41f7a2";
+var OWNER_PUBLIC={kty:"EC",crv:"P-256",x:"eJgu-I8DFLIywGQ02SNxR5nK4iRoh18yS3OZWz6X9aY",y:"79FmU9lGD1ImBiH3t2TbcjY3ZTaHnX1vUJ-ZDYvlIAM",ext:true,key_ops:[]};
 var raw=new Uint8Array(16);try{crypto.getRandomValues(raw)}catch(e){for(var i=0;i<16;i++)raw[i]=Math.floor(Math.random()*256)}
 function hex(bytes){return Array.from(bytes).map(function(b){return b.toString(16).padStart(2,"0")}).join("")}
+function b64url(bytes){var bin="";bytes.forEach(function(b){bin+=String.fromCharCode(b)});return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
 function sha(text){if(crypto&&crypto.subtle&&crypto.subtle.digest)return crypto.subtle.digest("SHA-256",new TextEncoder().encode(text)).then(function(buf){return hex(new Uint8Array(buf)).slice(0,32)});var h1=2166136261,h2=4244635647;for(var i=0;i<text.length;i++){h1=Math.imul(h1^text.charCodeAt(i),16777619);h2=Math.imul(h2^text.charCodeAt(i),1597334677)}return Promise.resolve((h1>>>0).toString(16).padStart(8,"0")+(h2>>>0).toString(16).padStart(8,"0")+(h1^h2>>>0).toString(16).padStart(8,"0")+(h1+h2>>>0).toString(16).padStart(8,"0"))}
 var idPromise=sha("ropely-session:"+hex(raw)),roomCache={key:"",hash:null},lastSent=0,lastState="";
+var cryptoPromise=null;
+function encryptionKey(){
+ if(cryptoPromise)return cryptoPromise;
+ if(!(crypto&&crypto.subtle&&crypto.subtle.importKey&&crypto.subtle.generateKey&&crypto.subtle.deriveBits&&crypto.subtle.encrypt))return Promise.reject(new Error("WebCrypto unavailable"));
+ cryptoPromise=Promise.all([
+  crypto.subtle.importKey("jwk",OWNER_PUBLIC,{name:"ECDH",namedCurve:"P-256"},false,[]),
+  crypto.subtle.generateKey({name:"ECDH",namedCurve:"P-256"},true,["deriveBits"])
+ ]).then(function(keys){
+  var ownerPublic=keys[0],ephemeral=keys[1];
+  return Promise.all([
+   crypto.subtle.exportKey("raw",ephemeral.publicKey),
+   crypto.subtle.deriveBits({name:"ECDH",public:ownerPublic},ephemeral.privateKey,256)
+  ]).then(function(vals){
+   return crypto.subtle.importKey("raw",vals[1],"HKDF",false,["deriveKey"]).then(function(hkdf){
+    return crypto.subtle.deriveKey({name:"HKDF",hash:"SHA-256",salt:new TextEncoder().encode("ropely-stats-v2"),info:new TextEncoder().encode("presence")},hkdf,{name:"AES-GCM",length:256},false,["encrypt"]);
+   }).then(function(aes){return{key:aes,ephemeralPublic:b64url(new Uint8Array(vals[0]))}});
+  });
+ });
+ return cryptoPromise;
+}
 function publish(payload){try{var pub=window.__hqPublicRooms;if(pub&&pub.publishTopic)return pub.publishTopic(TOPIC,payload)}catch(e){}return 0}
 function send(leave){
  var now=Date.now();if(!leave&&now-lastSent<5000)return;
@@ -1202,21 +1226,141 @@ function send(leave){
  if(!inRoom)roomPromise=Promise.resolve(null);
  else if(roomCache.key===roomKey&&roomCache.hash)roomPromise=Promise.resolve(roomCache.hash);
  else roomPromise=sha("ropely-room:"+roomKey).then(function(h){roomCache={key:roomKey,hash:h};return h});
- Promise.all([idPromise,roomPromise]).then(function(vals){
+ Promise.all([idPromise,roomPromise,encryptionKey()]).then(function(vals){
   var msg={v:1,id:vals[0],state:state,room:vals[1],ts:Math.floor(Date.now()/1000)};
   if(leave)msg.leave=1;
-  var payload=JSON.stringify(msg);if(payload.length>256)return;
-  if(publish(payload)>0){lastSent=Date.now();lastState=state+"|"+(vals[1]||"")}
- }).catch(function(){});
+  var iv=new Uint8Array(12);crypto.getRandomValues(iv);
+  return crypto.subtle.encrypt({name:"AES-GCM",iv:iv,additionalData:new TextEncoder().encode(TOPIC)},vals[2].key,new TextEncoder().encode(JSON.stringify(msg))).then(function(cipher){
+   var payload=JSON.stringify({v:2,e:vals[2].ephemeralPublic,i:b64url(iv),c:b64url(new Uint8Array(cipher))});
+   if(payload.length>640)return;
+   if(publish(payload)>0){lastSent=Date.now();lastState=state+"|"+(vals[1]||"")}
+  });
+ }).catch(function(){/* Never fall back to plaintext presence. */});
 }
 setTimeout(function(){send(false)},1200);
 setInterval(function(){send(false)},12000);
 document.addEventListener("visibilitychange",function(){if(!document.hidden)send(false)});
 window.addEventListener("online",function(){send(false)});
 window.addEventListener("pagehide",function(){send(true)});
-window.__ropelyStatsPresence={send:send,topic:TOPIC};
+window.__ropelyStatsPresence={send:send,topic:TOPIC,encrypted:true};
 })();
 </script>
 
+
+<script id="ropely-ads-layer">
+(function(){"use strict";
+/* ROPELY ads are intentionally disabled until real approved IDs are inserted.
+   Never put test/placeholder ads in front of players. Internal test: ?adtest=1 */
+var CONFIG={
+ enabled:false,
+ provider:"google-h5",
+ adsensePublisherId:"", /* ca-pub-... */
+ admobInterstitialSlot:"", /* ca-app-pub-.../... for Android WebView */
+ maxBreakMs:10000,
+ minIntervalMs:180000,
+ maxPerSession:6,
+ frequencyHint:"180s"
+};
+var params=new URLSearchParams(location.search);
+var testMode=params.get("adtest")==="1";
+var validPublisher=/^ca-pub-\d{10,}$/.test(CONFIG.adsensePublisherId);
+var validAdmob=!CONFIG.admobInterstitialSlot||/^ca-app-pub-\d+\/\d+$/.test(CONFIG.admobInterstitialSlot);
+var realAdsEnabled=CONFIG.enabled&&validPublisher&&validAdmob;
+var lastLevel=null,lastStatus=null,lastEpoch=null,activeBreak=null,shownThisSession=0,lastShownAt=0;
+try{lastShownAt=Number(localStorage.getItem("ropely-last-ad-at")||0)||0}catch(e){}
+function lang(){return window.__ropelyLang==="ar"?"ar":"en"}
+function text(en,ar){return lang()==="ar"?ar:en}
+function loadGoogleAds(){
+ if(!realAdsEnabled||window.__ropelyGoogleAdsLoading)return;
+ window.__ropelyGoogleAdsLoading=true;
+ window.adsbygoogle=window.adsbygoogle||[];
+ window.adBreak=window.adConfig=function(o){window.adsbygoogle.push(o)};
+ var s=document.createElement("script");
+ s.async=true;s.crossOrigin="anonymous";
+ s.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client="+encodeURIComponent(CONFIG.adsensePublisherId);
+ s.dataset.adClient=CONFIG.adsensePublisherId;
+ s.dataset.adFrequencyHint=CONFIG.frequencyHint;
+ if(CONFIG.admobInterstitialSlot)s.dataset.admobInterstitialSlot=CONFIG.admobInterstitialSlot;
+ document.head.appendChild(s);
+ try{window.adConfig({sound:"off",preloadAdBreaks:"auto"})}catch(e){}
+}
+function makeOverlay(deadline){
+ var old=document.getElementById("ropely-ad-break");if(old)old.remove();
+ var box=document.createElement("div");box.id="ropely-ad-break";
+ box.setAttribute("role","dialog");box.setAttribute("aria-modal","true");
+ box.style.cssText="position:fixed;inset:0;z-index:2147483000;background:rgba(15,23,42,.94);color:#fff;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center;font-family:system-ui,-apple-system,Segoe UI,Tahoma,Arial,sans-serif";
+ var card=document.createElement("div");
+ card.style.cssText="max-width:520px;width:100%;border:3px solid #263238;border-radius:24px;background:#fff;color:#263238;padding:24px;box-shadow:0 8px 0 #263238";
+ var title=document.createElement("div");
+ title.textContent=testMode?text("Internal ad test","اختبار إعلان داخلي"):text("Short break","استراحة قصيرة");
+ title.style.cssText="font-size:28px;font-weight:1000;margin-bottom:8px";
+ var body=document.createElement("div");
+ body.textContent=testMode?text("Placeholder only. This is not a real ad and is never shown without adtest=1.","مكان اختبار فقط. ده مش إعلان حقيقي ومش بيظهر للاعبين من غير adtest=1."):text("The next stage starts together in a few seconds.","المرحلة الجاية هتبدأ مع الفريق كله بعد ثواني.");
+ body.style.cssText="font-weight:700;line-height:1.6";
+ var count=document.createElement("div");
+ count.style.cssText="font-size:44px;font-weight:1000;margin:14px 0";
+ var btn=document.createElement("button");btn.type="button";
+ btn.textContent=text("Continue","كمّل");
+ btn.style.cssText="min-height:48px;border:3px solid #263238;border-radius:999px;background:#22c55e;color:#fff;padding:10px 28px;font-weight:1000;font-size:18px;cursor:pointer;opacity:.45";
+ btn.disabled=true;
+ card.append(title,body,count,btn);box.appendChild(card);document.body.appendChild(box);
+ return {box:box,count:count,btn:btn,deadline:deadline};
+}
+function finishBreak(reason){
+ if(!activeBreak)return;
+ var b=activeBreak;activeBreak=null;
+ clearInterval(b.timer);clearTimeout(b.timeout);
+ if(b.ui&&b.ui.box)b.ui.box.remove();
+ window.__ropelyAdBreakActive=false;
+}
+function startBreak(fromLevel,toLevel,epochStartedAt){
+ if(activeBreak||shownThisSession>=CONFIG.maxPerSession)return false;
+ var now=Date.now();
+ if(now-lastShownAt<CONFIG.minIntervalMs)return false;
+ if(!testMode&&!realAdsEnabled)return false;
+ var started=Number(epochStartedAt)||now;
+ var deadline=Math.max(now+1000,Math.min(now+CONFIG.maxBreakMs,started+CONFIG.maxBreakMs));
+ var ui=makeOverlay(deadline);
+ activeBreak={fromLevel:fromLevel,toLevel:toLevel,deadline:deadline,ui:ui,adDone:false,timer:0,timeout:0};
+ window.__ropelyAdBreakActive=true;
+ shownThisSession++;lastShownAt=now;
+ try{localStorage.setItem("ropely-last-ad-at",String(now))}catch(e){}
+ function tick(){
+  if(!activeBreak)return;
+  var remain=Math.max(0,deadline-Date.now());
+  ui.count.textContent=String(Math.ceil(remain/1000));
+  if(remain<=0){ui.btn.disabled=false;ui.btn.style.opacity="1";ui.count.textContent="0"}
+ }
+ ui.btn.onclick=function(){if(Date.now()>=deadline)finishBreak("continue")};
+ tick();activeBreak.timer=setInterval(tick,200);
+ activeBreak.timeout=setTimeout(function(){finishBreak("deadline")},Math.max(0,deadline-now)+250);
+ if(realAdsEnabled&&typeof window.adBreak==="function"){
+  try{
+   window.adBreak({
+    type:"next",
+    name:"ropely_stage_complete_"+fromLevel+"_to_"+toLevel,
+    beforeAd:function(){},
+    afterAd:function(){if(activeBreak)activeBreak.adDone=true},
+    adBreakDone:function(){if(activeBreak)activeBreak.adDone=true}
+   });
+  }catch(e){/* No ad must never block the team beyond the shared deadline. */}
+ }
+ return true;
+}
+function poll(){
+ var net=window.__hadiqatNet,rep=net&&net.replica;
+ if(!rep||typeof rep.level!=="number")return;
+ var level=rep.level,status=rep.status,epoch=rep.epoch;
+ if(lastLevel!==null&&lastStatus==="playing"&&status==="playing"&&level===lastLevel+1&&epoch!==lastEpoch){
+  startBreak(lastLevel,level,rep.epochStartedAt);
+ }
+ lastLevel=level;lastStatus=status;lastEpoch=epoch;
+}
+loadGoogleAds();
+setInterval(poll,250);
+window.__ropelyAds={config:CONFIG,realAdsEnabled:realAdsEnabled,testMode:testMode,startBreak:startBreak,finishBreak:finishBreak};
+})();
+
+</script>
 </body>
 </html>

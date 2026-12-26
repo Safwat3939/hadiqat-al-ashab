@@ -1,36 +1,101 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self' wss://broker.hivemq.com:8884 wss://broker.emqx.io:8084 wss://test.mosquitto.org:8081; object-src 'none'; base-uri 'self'; form-action 'self'"><title>إحصائيات ROPELY</title><meta name="description" content="عدد لاعبي ROPELY المتصلين الآن والرومات النشطة، بشكل مجهول وتقريبي."><link rel="icon" href="icons/icon-192.png"><style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#a7f3d0,#bae6fd 55%,#fde68a);color:#263238;min-height:100dvh;padding:24px 14px}main{max-width:920px;margin:auto}.hero{text-align:center;margin:18px 0 22px}h1{font-size:clamp(34px,8vw,64px);margin:0}.sub{font-weight:800;color:#475569}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}.card{background:rgba(255,255,255,.9);border:3px solid #263238;border-radius:24px;padding:20px;text-align:center;box-shadow:0 6px 0 #263238}.num{font-size:52px;font-weight:1000;line-height:1}.label{font-weight:900;margin-top:8px}.hint{font-size:13px;color:#64748b;font-weight:700;margin-top:5px}.panel{margin-top:16px;background:rgba(255,255,255,.82);border:3px solid #263238;border-radius:24px;padding:18px;box-shadow:0 6px 0 #263238;line-height:1.9;font-weight:700}.dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:#f59e0b;margin-left:6px}.dot.on{background:#22c55e}.dot.off{background:#ef4444}a.btn{display:inline-block;margin-top:14px;background:#22c55e;color:#fff;text-decoration:none;border:3px solid #263238;border-radius:999px;padding:11px 22px;font-weight:1000;box-shadow:0 4px 0 #263238}.small{font-size:13px;color:#475569}.center{text-align:center}</style></head>
-<body><main><section class="hero"><h1>ROPELY</h1><div class="sub">إحصائيات اللاعبين الآن</div></section>
-<section class="grid" aria-live="polite">
-<div class="card"><div class="num" id="online">…</div><div class="label">متصل الآن</div><div class="hint">داخل اللعبة أو القائمة</div></div>
-<div class="card"><div class="num" id="inRooms">…</div><div class="label">داخل رومات</div><div class="hint">لوبي أو بيلعبوا</div></div>
-<div class="card"><div class="num" id="rooms">…</div><div class="label">رومات نشطة</div><div class="hint">عامة وخاصة</div></div>
-<div class="card"><div class="num" id="publicRooms">…</div><div class="label">رومات عامة</div><div class="hint">مفتوحة للدخول</div></div>
-<div class="card"><div class="num" id="peak">…</div><div class="label">ذروة شوفتها الصفحة اليوم</div><div class="hint">على الجهاز ده ومن وقت فتح الصفحة</div></div>
-<div class="card"><div class="num" id="sessions">…</div><div class="label">جلسات شوفتها الصفحة اليوم</div><div class="hint">مجهولة، ومن وقت فتح الصفحة</div></div>
-</section>
-<section class="panel"><div><span class="dot" id="dot"></span><strong id="status">جارٍ الاتصال…</strong></div><div>آخر تحديث: <strong id="updated">لسه</strong></div>
-<p class="small">الأرقام تقريبية وتبدأ من نشر ميزة الإحصائيات. العدّاد مجهول: معرف جلسة عشوائي مؤقت ومهشّم، من غير اسم أو إيميل أو موقع أو تتبع شخصي، وبيختفي بعد حوالي 40 ثانية من قفل اللعبة. من غير قاعدة بيانات مركزية ما نقدرش نعرف إجمالي زيارات اليوم أو الذروة العالمية بدقة؛ عشان كده الذروة والجلسات هنا هي اللي الصفحة دي شافتها وهي مفتوحة على جهازك.</p>
-<div class="center"><a class="btn" href="./">العب ROPELY</a></div></section></main>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive,nosnippet"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self' wss://broker.hivemq.com:8884 wss://broker.emqx.io:8084 wss://test.mosquitto.org:8081; object-src 'none'; base-uri 'self'; form-action 'self'"><title>ROPELY — خاص</title><link rel="icon" href="icons/icon-192.png"><style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#a7f3d0,#bae6fd 55%,#fde68a);color:#263238;min-height:100dvh;padding:24px 14px}main{max-width:920px;margin:auto}.hero{text-align:center;margin:18px 0 22px}h1{font-size:clamp(34px,8vw,64px);margin:0}.sub{font-weight:800;color:#475569}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}.card,.panel,.lock{background:rgba(255,255,255,.9);border:3px solid #263238;border-radius:24px;padding:20px;box-shadow:0 6px 0 #263238}.card{text-align:center}.num{font-size:52px;font-weight:1000;line-height:1}.label{font-weight:900;margin-top:8px}.hint,.small{font-size:13px;color:#64748b;font-weight:700}.hint{margin-top:5px}.panel{margin-top:16px;line-height:1.9;font-weight:700}.dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:#f59e0b;margin-left:6px}.dot.on{background:#22c55e}.dot.off{background:#ef4444}button{cursor:pointer;background:#22c55e;color:#fff;border:3px solid #263238;border-radius:999px;padding:11px 22px;font-weight:1000;box-shadow:0 4px 0 #263238;font:inherit}button.secondary{background:#fff;color:#263238}.lock{max-width:520px;margin:12vh auto;text-align:center}.lock input{width:100%;padding:13px;border:3px solid #263238;border-radius:16px;font:inherit;text-align:center;direction:ltr;margin:14px 0}.error{color:#b91c1c;font-weight:900;min-height:24px}.center{text-align:center}.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}</style></head>
+<body><main id="app"><section class="lock" aria-labelledby="lockTitle"><h1 id="lockTitle">ROPELY</h1><p class="sub">الصفحة دي خاصة بصاحب اللعبة</p><form id="unlockForm"><label for="ownerKey">مفتاح الإحصائيات</label><input id="ownerKey" type="password" autocomplete="current-password" spellcheck="false" placeholder="الصق المفتاح الخاص"><div class="error" id="unlockError" role="alert"></div><button type="submit">افتح الإحصائيات</button></form><p class="small">افتح الرابط الخاص اللي معاك، أو الصق المفتاح هنا. من غير المفتاح مش هتظهر أي أرقام.</p></section></main>
 <script>
 (function(){"use strict";
+var OWNER_HASH="7edbc099e882bb99126590146f843b95e7838b6df0d7d7ca86897b494e09093d";
+var OWNER_PUBLIC={x:"eJgu-I8DFLIywGQ02SNxR5nK4iRoh18yS3OZWz6X9aY",y:"79FmU9lGD1ImBiH3t2TbcjY3ZTaHnX1vUJ-ZDYvlIAM"};
+var STORE_KEY="ropely-stats-owner-key-v1";
+var enc=new TextEncoder(),dec=new TextDecoder();
+function hex(bytes){return Array.from(bytes).map(function(b){return b.toString(16).padStart(2,"0")}).join("")}
+function equal(a,b){if(a.length!==b.length)return false;var d=0;for(var i=0;i<a.length;i++)d|=a.charCodeAt(i)^b.charCodeAt(i);return d===0}
+function validKeyShape(k){return typeof k==="string"&&/^[A-Za-z0-9_-]{43}$/.test(k)}
+function checkKey(k){
+ if(!validKeyShape(k)||!(crypto&&crypto.subtle&&crypto.subtle.digest))return Promise.resolve(false);
+ return crypto.subtle.digest("SHA-256",enc.encode(k)).then(function(buf){return equal(hex(new Uint8Array(buf)),OWNER_HASH)}).catch(function(){return false});
+}
+function keyFromFragment(){
+ try{var p=new URLSearchParams(location.hash.replace(/^#/,""));return p.get("k")||""}catch(e){return ""}
+}
+function start(key){
+ try{localStorage.setItem(STORE_KEY,key)}catch(e){}
+ try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+ document.title="إحصائيات ROPELY الخاصة";
+ document.getElementById("app").innerHTML=
+ '<section class="hero"><h1>ROPELY</h1><div class="sub">إحصائيات اللاعبين الآن — خاصة بيك</div></section>'+
+ '<section class="grid" aria-live="polite">'+
+ '<div class="card"><div class="num" id="online">…</div><div class="label">متصل الآن</div><div class="hint">داخل اللعبة أو القائمة</div></div>'+
+ '<div class="card"><div class="num" id="inRooms">…</div><div class="label">داخل رومات</div><div class="hint">لوبي أو بيلعبوا</div></div>'+
+ '<div class="card"><div class="num" id="rooms">…</div><div class="label">رومات نشطة</div><div class="hint">عامة وخاصة</div></div>'+
+ '<div class="card"><div class="num" id="publicRooms">…</div><div class="label">رومات عامة</div><div class="hint">مفتوحة للدخول</div></div>'+
+ '<div class="card"><div class="num" id="peak">…</div><div class="label">ذروة شوفتها الصفحة اليوم</div><div class="hint">على الجهاز ده ومن وقت فتح الصفحة</div></div>'+
+ '<div class="card"><div class="num" id="sessions">…</div><div class="label">جلسات شوفتها الصفحة اليوم</div><div class="hint">مجهولة، ومن وقت فتح الصفحة</div></div></section>'+
+ '<section class="panel"><div><span class="dot" id="dot"></span><strong id="status">جارٍ الاتصال…</strong></div><div>آخر تحديث: <strong id="updated">لسه</strong></div>'+
+ '<p class="small">الأرقام تقريبية. إشارات الحضور مشفرة ولا تُقرأ إلا بمفتاحك الخاص، والصفحة غير مربوطة من اللعبة. النسخ القديمة قبل التشفير مش هتظهر في العدّاد. الرومات العامة بطبيعتها معلنة للاعبين عشان يقدروا يدخلوها.</p>'+
+ '<div class="actions"><button type="button" class="secondary" id="forgetKey">اقفل وامسح المفتاح من الجهاز ده</button></div></section>';
+ document.getElementById("forgetKey").onclick=function(){try{localStorage.removeItem(STORE_KEY)}catch(e){}location.reload()};
+ runStats(key);
+}
+function runStats(ownerKey){
 var BROKERS=["wss://broker.hivemq.com:8884/mqtt","wss://broker.emqx.io:8084/mqtt","wss://test.mosquitto.org:8081/mqtt"];
-var PRESENCE="hadiqat-al-ashab/v2/stats/presence",PUBLIC="hadiqat-al-ashab/v2/public-rooms",REQ=PUBLIC+"/req";
-var people=new Map(),publicRooms=new Map(),clients=[],lastMsg=0,globalWin={t:0,n:0};
+var PRESENCE="hadiqat-al-ashab/v3/p/9c41f7a2",PUBLIC="hadiqat-al-ashab/v2/public-rooms",REQ=PUBLIC+"/req";
+var people=new Map(),publicRooms=new Map(),clients=[],seenCipher=new Map(),lastMsg=0,globalWin={t:0,n:0};
 var today=new Date().toISOString().slice(0,10),storeKey="ropely-stats-observed-"+today,observed={peak:0,sessions:[]};
 try{var saved=JSON.parse(localStorage.getItem(storeKey)||"null");if(saved&&Array.isArray(saved.sessions))observed={peak:Math.max(0,Number(saved.peak)||0),sessions:saved.sessions.filter(function(x){return /^[a-f0-9]{32}$/.test(x)}).slice(0,5000)}}catch(e){}
 var sessionSet=new Set(observed.sessions);
 function saveObserved(){try{localStorage.setItem(storeKey,JSON.stringify({peak:observed.peak,sessions:Array.from(sessionSet).slice(0,5000)}))}catch(e){}}
-var enc=new TextEncoder(),dec=new TextDecoder();
 function rl(n){var a=[];do{var b=n%128;n=Math.floor(n/128);if(n>0)b|=128;a.push(b)}while(n>0);return a}
 function str(s){var b=enc.encode(s);return [b.length>>8&255,b.length&255].concat(Array.from(b))}
 function packet(type,body){return new Uint8Array([type].concat(rl(body.length),body))}
 function rateOk(){var now=Date.now();if(now-globalWin.t>1000){globalWin.t=now;globalWin.n=0}return ++globalWin.n<=600}
-function ingestPresence(raw){if(typeof raw!=="string"||raw.length>256||!rateOk())return;var o;try{o=JSON.parse(raw)}catch(e){return}if(!o||o.v!==1||!/^[a-f0-9]{32}$/.test(o.id||""))return;if(["home","room","playing"].indexOf(o.state)<0)return;if(o.room!==null&&!/^[a-f0-9]{32}$/.test(o.room||""))return;if(o.state==="home"&&o.room!==null)return;if(o.state!=="home"&&!o.room)return;var now=Date.now(),old=people.get(o.id);if(old&&now-old.seen<4000&&old.state===o.state&&old.room===o.room&&!o.leave)return;if(o.leave){people.delete(o.id)}else{if(!people.has(o.id)&&people.size>=5000)return;people.set(o.id,{state:o.state,room:o.room,seen:now});if(!sessionSet.has(o.id)&&sessionSet.size<5000){sessionSet.add(o.id);saveObserved()}}lastMsg=now;render()}
+function b64urlBytes(s){
+ if(typeof s!=="string"||!/^[A-Za-z0-9_-]+$/.test(s))throw new Error("bad base64url");
+ var b64=s.replace(/-/g,"+").replace(/_/g,"/");while(b64.length%4)b64+="=";
+ var bin=atob(b64),out=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)out[i]=bin.charCodeAt(i);return out;
+}
+var privateKeyPromise=crypto.subtle.importKey("jwk",{kty:"EC",crv:"P-256",x:OWNER_PUBLIC.x,y:OWNER_PUBLIC.y,d:ownerKey,ext:true,key_ops:["deriveBits"]},{name:"ECDH",namedCurve:"P-256"},false,["deriveBits"]);
+function decryptPresence(o){
+ return privateKeyPromise.then(function(privateKey){
+  return crypto.subtle.importKey("raw",b64urlBytes(o.e),{name:"ECDH",namedCurve:"P-256"},false,[]).then(function(ephemeralPublic){
+   return crypto.subtle.deriveBits({name:"ECDH",public:ephemeralPublic},privateKey,256);
+  });
+ }).then(function(shared){
+  return crypto.subtle.importKey("raw",shared,"HKDF",false,["deriveKey"]);
+ }).then(function(hkdf){
+  return crypto.subtle.deriveKey({name:"HKDF",hash:"SHA-256",salt:enc.encode("ropely-stats-v2"),info:enc.encode("presence")},hkdf,{name:"AES-GCM",length:256},false,["decrypt"]);
+ }).then(function(aes){
+  return crypto.subtle.decrypt({name:"AES-GCM",iv:b64urlBytes(o.i),additionalData:enc.encode(PRESENCE)},aes,b64urlBytes(o.c));
+ }).then(function(plain){return JSON.parse(dec.decode(plain))});
+}
+function ingestPlain(o){
+ if(!o||o.v!==1||!/^[a-f0-9]{32}$/.test(o.id||""))return;
+ if(["home","room","playing"].indexOf(o.state)<0)return;
+ if(o.room!==null&&!/^[a-f0-9]{32}$/.test(o.room||""))return;
+ if(o.state==="home"&&o.room!==null)return;
+ if(o.state!=="home"&&!o.room)return;
+ var now=Date.now(),old=people.get(o.id);
+ if(old&&now-old.seen<4000&&old.state===o.state&&old.room===o.room&&!o.leave)return;
+ if(o.leave){people.delete(o.id)}else{
+  if(!people.has(o.id)&&people.size>=5000)return;
+  people.set(o.id,{state:o.state,room:o.room,seen:now});
+  if(!sessionSet.has(o.id)&&sessionSet.size<5000){sessionSet.add(o.id);saveObserved()}
+ }
+ lastMsg=now;render();
+}
+function ingestPresence(raw){
+ if(typeof raw!=="string"||raw.length>640||!rateOk())return;
+ var now=Date.now();
+ if(seenCipher.has(raw))return;
+ seenCipher.set(raw,now);
+ if(seenCipher.size>5000){seenCipher.forEach(function(t,k){if(now-t>60000)seenCipher.delete(k)});if(seenCipher.size>5000)seenCipher.clear()}
+ var o;try{o=JSON.parse(raw)}catch(e){return}
+ if(!o||o.v!==2||typeof o.e!=="string"||o.e.length!==87||typeof o.i!=="string"||o.i.length!==16||typeof o.c!=="string"||o.c.length>320)return;
+ decryptPresence(o).then(ingestPlain).catch(function(){});
+}
 function ingestPublic(raw){if(typeof raw!=="string"||raw.length>2048||!rateOk())return;var o;try{o=JSON.parse(raw)}catch(e){return}if(!o||o.v!==1||!/^[A-Z0-9]{4,8}$/.test(String(o.code||"").toUpperCase()))return;var players=Math.floor(Number(o.players));if(!isFinite(players)||players<1||players>5)return;if(!publicRooms.has(o.code)&&publicRooms.size>=200)return;publicRooms.set(String(o.code).toUpperCase(),{players:players,seen:Date.now()});lastMsg=Date.now();render()}
 function publish(topic,payload){var pkt=packet(48,str(topic).concat(Array.from(enc.encode(payload))));clients.forEach(function(c){if(c.ready&&c.ws.readyState===1&&(c.ws.bufferedAmount||0)<262144){try{c.ws.send(pkt)}catch(e){}}})}
 function connect(url,attempt){attempt=attempt||0;var ws;try{ws=new WebSocket(url,"mqtt")}catch(e){setTimeout(function(){connect(url,attempt+1)},3000);return}ws.binaryType="arraybuffer";var buf=new Uint8Array(0),dead=false,client={ws:ws,ready:false,url:url};clients.push(client);
-ws.onopen=function(){try{ws.send(packet(16,str("MQTT").concat([4,2,0,30],str("ropely-stats-"+Math.random().toString(36).slice(2,10)))))}catch(e){}};
+ws.onopen=function(){try{ws.send(packet(16,str("MQTT").concat([4,2,0,30],str("ropely-owner-"+Math.random().toString(36).slice(2,10)))))}catch(e){}};
 ws.onmessage=function(ev){var data=ev.data instanceof ArrayBuffer?new Uint8Array(ev.data):null;if(!data||data.length>65536)return;if(buf.length+data.length>131072){buf=new Uint8Array(0);return}var merged=new Uint8Array(buf.length+data.length);merged.set(buf);merged.set(data,buf.length);buf=merged;
 while(buf.length>=2){var mult=1,len=0,idx=1,digit;do{if(idx>=buf.length)return;digit=buf[idx++];len+=(digit&127)*mult;mult*=128;if(idx>5){buf=new Uint8Array(0);return}}while(digit&128);if(len>65536){buf=new Uint8Array(0);return}if(buf.length<idx+len)return;var type=buf[0]>>4,body=buf.slice(idx,idx+len);buf=buf.slice(idx+len);
 if(type===2&&(body[1]||0)===0){client.ready=true;try{ws.send(packet(130,[0,9].concat(str(PRESENCE),[0],str(PUBLIC),[0])))}catch(e){}publish(REQ,JSON.stringify({v:1,type:"discover",ts:Date.now()}));render()}
@@ -41,5 +106,23 @@ function setText(id,v){document.getElementById(id).textContent=String(v)}
 function render(){var now=Date.now();people.forEach(function(v,k){if(now-v.seen>40000)people.delete(k)});publicRooms.forEach(function(v,k){if(now-v.seen>30000)publicRooms.delete(k)});var online=people.size,inRooms=0,roomSet=new Set();people.forEach(function(v){if(v.state!=="home"){inRooms++;if(v.room)roomSet.add(v.room)}});if(online>observed.peak){observed.peak=online;saveObserved()}var ready=clients.filter(function(c){return c.ready&&c.ws.readyState===1}).length;setText("online",online);setText("inRooms",inRooms);setText("rooms",roomSet.size);setText("publicRooms",publicRooms.size);setText("peak",observed.peak);setText("sessions",sessionSet.size);var dot=document.getElementById("dot"),status=document.getElementById("status");dot.className="dot "+(ready?"on":"off");status.textContent=ready?"متصل وبيتحدث مباشرة":"الاتصال واقع، بنحاول تاني…";document.getElementById("updated").textContent=lastMsg?new Date(lastMsg).toLocaleTimeString("ar-EG"):"مستني أول إشارة"}
 BROKERS.forEach(function(u){connect(u,0)});setInterval(render,1000);setInterval(function(){publish(REQ,JSON.stringify({v:1,type:"discover",ts:Date.now()}))},15000);render();
 window.__ropelyStats={people:people,publicRooms:publicRooms,render:render,ingestPresence:ingestPresence,ingestPublic:ingestPublic};
+}
+
+var form=document.getElementById("unlockForm"),input=document.getElementById("ownerKey"),error=document.getElementById("unlockError");
+form.addEventListener("submit",function(ev){
+ ev.preventDefault();error.textContent="";
+ var k=input.value.trim();
+ checkKey(k).then(function(ok){if(ok)start(k);else error.textContent="المفتاح مش صح."});
+});
+var fragmentKey=keyFromFragment(),storedKey="";
+try{storedKey=localStorage.getItem(STORE_KEY)||""}catch(e){}
+checkKey(fragmentKey).then(function(ok){
+ if(ok){start(fragmentKey);return}
+ if(fragmentKey)error.textContent="المفتاح اللي في الرابط مش صح.";
+ return checkKey(storedKey).then(function(storedOk){
+  if(storedOk)start(storedKey);
+  else if(storedKey){try{localStorage.removeItem(STORE_KEY)}catch(e){}}
+ });
+});
 })();
 </script></body></html>
