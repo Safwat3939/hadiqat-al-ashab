@@ -1109,7 +1109,7 @@ window.__ropelyNormalizeCode=normalizeCode;
 
 <script id="ropely-update-check">
 (function(){"use strict";
-window.__ropelyVersion={code:17,name:"1.0"};
+window.__ropelyVersion={code:18,name:"1.0"};
 var shown=false,checking=null,lastCheck=0,retryTimer=0,pendingRemote=null;
 function lang(){return window.__ropelyLang==="ar"?"ar":"en"}
 function platform(){return window.__ropelyPlatform||((window.RopelyAndroid||/ROPELYAndroid/.test(navigator.userAgent||"")||location.protocol==="file:")?"android":"web")}
@@ -1414,6 +1414,99 @@ setInterval(poll,250);
 window.__ropelyAds={config:CONFIG,realAdsEnabled:realAdsEnabled,testMode:testMode,startBreak:startBreak,finishBreak:finishBreak};
 })();
 
+</script>
+
+<style id="ropely-exit-restart-confirm-style">
+/* Exit/restart must stay tappable above joystick/touch layers. */
+#root canvas+div{z-index:30!important}
+#root canvas+div button{pointer-events:auto!important;touch-action:manipulation!important;position:relative;z-index:31}
+#ropely-confirm{position:fixed;inset:0;z-index:2147482000;display:none;align-items:center;justify-content:center;background:rgba(38,50,56,.52);padding:16px;box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+#ropely-confirm.show{display:flex}
+#ropely-confirm .rc-card{width:min(400px,94vw);background:#fff;color:#263238;border:3px solid #263238;border-radius:24px;padding:20px;text-align:center;box-shadow:0 7px 0 #263238;box-sizing:border-box}
+#ropely-confirm h2{margin:0 0 8px;font-size:24px;font-weight:1000;line-height:1.25}
+#ropely-confirm p{margin:0 0 18px;font-size:16px;font-weight:700;line-height:1.55;color:#475569}
+#ropely-confirm .rc-actions{display:flex;flex-direction:column;gap:10px}
+#ropely-confirm button{min-height:54px;border:3px solid #263238;border-radius:999px;padding:10px 18px;font-size:17px;font-weight:1000;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#ropely-confirm button:active{transform:translateY(2px)}
+#ropely-confirm .rc-cancel{background:#22c55e;color:#fff;box-shadow:0 4px 0 #263238}
+#ropely-confirm .rc-yes{background:#fff;color:#b91c1c}
+</style>
+<script id="ropely-exit-restart-confirm">
+(function(){"use strict";
+var EXIT_LABELS=["الخروج للقائمة","Exit to menu","اخرج من الأوضة","Leave room","القائمة الرئيسية","Main menu"];
+var RESTART_LABELS=["إعادة المرحلة","Restart stage","العبوا تاني","Play again","العب تاني"];
+var pending=null,bypass=false,overlay=null,titleEl=null,bodyEl=null,yesBtn=null,cancelBtn=null,lastFocus=null;
+function lang(){return window.__ropelyLang==="ar"||document.documentElement.lang==="ar"?"ar":"en"}
+function text(ar,en){return lang()==="ar"?ar:en}
+function kindOf(btn){
+ if(!btn||btn.closest("#ropely-confirm"))return null;
+ var label=(btn.getAttribute("aria-label")||"").trim();
+ var txt=(btn.innerText||btn.textContent||"").trim();
+ if(EXIT_LABELS.indexOf(label)!==-1||EXIT_LABELS.indexOf(txt)!==-1)return "exit";
+ if(RESTART_LABELS.indexOf(label)!==-1||RESTART_LABELS.indexOf(txt)!==-1)return "restart";
+ return null;
+}
+function ensureOverlay(){
+ if(overlay)return;
+ overlay=document.createElement("div");overlay.id="ropely-confirm";overlay.dataset.noI18n="1";
+ overlay.setAttribute("role","alertdialog");overlay.setAttribute("aria-modal","true");overlay.setAttribute("aria-labelledby","ropely-confirm-title");overlay.setAttribute("aria-describedby","ropely-confirm-body");
+ var card=document.createElement("div");card.className="rc-card";
+ titleEl=document.createElement("h2");titleEl.id="ropely-confirm-title";
+ bodyEl=document.createElement("p");bodyEl.id="ropely-confirm-body";
+ var actions=document.createElement("div");actions.className="rc-actions";
+ cancelBtn=document.createElement("button");cancelBtn.type="button";cancelBtn.className="rc-cancel";
+ yesBtn=document.createElement("button");yesBtn.type="button";yesBtn.className="rc-yes";
+ cancelBtn.addEventListener("click",function(){close(false)});
+ yesBtn.addEventListener("click",function(){close(true)});
+ overlay.addEventListener("click",function(e){if(e.target===overlay)close(false)});
+ actions.append(cancelBtn,yesBtn);card.append(titleEl,bodyEl,actions);overlay.appendChild(card);document.body.appendChild(overlay);
+}
+function findEquivalent(kind){
+ var labels=kind==="exit"?EXIT_LABELS:RESTART_LABELS;
+ return [...document.querySelectorAll("#root button")].find(function(b){
+  var label=(b.getAttribute("aria-label")||"").trim(),txt=(b.innerText||b.textContent||"").trim();
+  return labels.indexOf(label)!==-1||labels.indexOf(txt)!==-1;
+ })||null;
+}
+function open(kind,btn){
+ ensureOverlay();pending={kind:kind,btn:btn};lastFocus=document.activeElement;
+ overlay.dir=lang()==="ar"?"rtl":"ltr";
+ if(kind==="exit"){
+  titleEl.textContent=text("تخرج من اللعبة؟","Leave the game?");
+  bodyEl.textContent=text("هتسيب الأوضة والمرحلة الحالية.","You will leave the room and the current stage.");
+  yesBtn.textContent=text("أيوه، اخرج","Yes, leave");
+ }else{
+  titleEl.textContent=text("تعيد المرحلة؟","Restart the stage?");
+  bodyEl.textContent=text("الفريق كله هيرجع لبداية المرحلة.","The whole team will go back to the start of the stage.");
+  yesBtn.textContent=text("أيوه، عيدها","Yes, restart");
+ }
+ cancelBtn.textContent=text("لأ، كمّل لعب","No, keep playing");
+ overlay.classList.add("show");
+ setTimeout(function(){try{cancelBtn.focus()}catch(e){}},30);
+}
+function close(confirmed){
+ if(!overlay||!overlay.classList.contains("show"))return;
+ var p=pending;pending=null;overlay.classList.remove("show");
+ if(!confirmed){try{if(lastFocus&&document.contains(lastFocus))lastFocus.focus()}catch(e){}return}
+ if(!p)return;
+ var btn=(p.btn&&document.contains(p.btn))?p.btn:findEquivalent(p.kind);
+ if(!btn)return;
+ bypass=true;
+ try{btn.click()}finally{setTimeout(function(){bypass=false},0)}
+}
+document.addEventListener("click",function(e){
+ if(bypass)return;
+ var btn=e.target&&e.target.closest?e.target.closest("button"):null;
+ var kind=kindOf(btn);if(!kind)return;
+ e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+ open(kind,btn);
+},true);
+document.addEventListener("keydown",function(e){
+ if(!overlay||!overlay.classList.contains("show"))return;
+ if(e.key==="Escape"){e.preventDefault();e.stopPropagation();close(false)}
+},true);
+window.__ropelyConfirm={open:open,close:close,kindOf:kindOf};
+})();
 </script>
 </body>
 </html>
