@@ -149,6 +149,82 @@ if(window.visualViewport){window.visualViewport.addEventListener("resize",later,
 <script id="ropely-lang-early">(function(){try{var l=localStorage.getItem("ropely-lang")==="ar"?"ar":"en";document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";window.__ropelyLang=l}catch(e){document.documentElement.lang="en";document.documentElement.dir="ltr";window.__ropelyLang="en"}})();</script>
 </head>
   <body>
+<div id="safwo-splash" dir="ltr" role="img" aria-label="SAFWO GAMES">
+<style>
+#safwo-splash{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6vmin;background:radial-gradient(circle at 18% 18%,rgba(255,209,102,.55) 0 9vmin,transparent 9.2vmin),radial-gradient(circle at 84% 28%,rgba(94,234,212,.42) 0 12vmin,transparent 12.2vmin),radial-gradient(circle at 78% 88%,rgba(251,113,133,.28) 0 11vmin,transparent 11.2vmin),linear-gradient(145deg,#fff8e7 0%,#fff1d6 58%,#ffe8c7 100%);font-family:system-ui,'Segoe UI',Tahoma,Arial,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .28s ease;overflow:hidden;perspective:900px}
+#safwo-splash.safwo-hide{opacity:0;pointer-events:none}
+#safwo-splash .safwo-stage{position:relative;width:min(42vmin,270px);aspect-ratio:1;display:grid;place-items:center;transform-style:preserve-3d;animation:safwo-cube-in 1.05s cubic-bezier(.18,.82,.24,1) both}
+#safwo-splash .safwo-mark{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 18px 18px rgba(91,55,20,.18))}
+#safwo-splash .safwo-face{stroke:#21313d;stroke-width:5;stroke-linejoin:round}
+#safwo-splash .safwo-face-top{transform-box:fill-box;transform-origin:50% 100%;animation:safwo-face-top .72s cubic-bezier(.2,.9,.25,1.15) both}
+#safwo-splash .safwo-face-left{transform-box:fill-box;transform-origin:100% 50%;animation:safwo-face-left .72s cubic-bezier(.2,.9,.25,1.15) .06s both}
+#safwo-splash .safwo-face-right{transform-box:fill-box;transform-origin:0 50%;animation:safwo-face-right .72s cubic-bezier(.2,.9,.25,1.15) .12s both}
+#safwo-splash .safwo-s-shadow{fill:none;stroke:rgba(33,49,61,.28);stroke-width:25;stroke-linecap:round;stroke-linejoin:round;transform:translate(3px,6px)}
+#safwo-splash .safwo-s-outline{fill:none;stroke:#21313d;stroke-width:25;stroke-linecap:round;stroke-linejoin:round}
+#safwo-splash .safwo-s{fill:none;stroke:#fff;stroke-width:18;stroke-linecap:round;stroke-linejoin:round}
+#safwo-splash .safwo-s-group{transform-box:fill-box;transform-origin:center;animation:safwo-s-in .62s cubic-bezier(.18,1.35,.32,1) .34s both}
+#safwo-splash .safwo-shine{fill:rgba(255,255,255,.28);animation:safwo-shine .8s ease .55s both}
+#safwo-splash .safwo-ground{position:absolute;left:13%;right:13%;bottom:1%;height:7%;border-radius:50%;background:rgba(93,64,28,.18);filter:blur(5px);animation:safwo-ground 1.05s ease both}
+#safwo-splash .safwo-word{display:flex;gap:.05em;color:#21313d;font-weight:950;font-size:min(11vmin,66px);letter-spacing:.13em;line-height:1;text-shadow:0 3px 0 rgba(255,255,255,.75),0 7px 16px rgba(91,55,20,.14);margin-left:.13em}
+#safwo-splash .safwo-word span{opacity:0;transform:translateY(18px) rotateX(55deg) scale(.82);transform-origin:50% 100%;animation:safwo-letter .42s cubic-bezier(.2,1.45,.35,1) forwards}
+#safwo-splash .safwo-word span:nth-child(1){animation-delay:.52s}
+#safwo-splash .safwo-word span:nth-child(2){animation-delay:.61s}
+#safwo-splash .safwo-word span:nth-child(3){animation-delay:.70s}
+#safwo-splash .safwo-word span:nth-child(4){animation-delay:.79s}
+#safwo-splash .safwo-word span:nth-child(5){animation-delay:.88s;color:#fb7185}
+#safwo-splash .safwo-games{color:#0f9b8e;font-weight:900;font-size:min(3.7vmin,20px);letter-spacing:.82em;margin-left:.82em;line-height:1;opacity:0;transform:translateY(8px);animation:safwo-games-in .45s ease 1.02s forwards}
+@keyframes safwo-cube-in{0%{opacity:0;transform:translateY(34px) rotateX(38deg) rotateY(-42deg) scale(.55)}55%{opacity:1;transform:translateY(-8px) rotateX(-8deg) rotateY(14deg) scale(1.04)}78%{transform:translateY(3px) rotateX(3deg) rotateY(-5deg) scale(.99)}100%{opacity:1;transform:none}}
+@keyframes safwo-face-top{from{opacity:0;transform:translateY(-24px) scale(.72)}to{opacity:1;transform:none}}
+@keyframes safwo-face-left{from{opacity:0;transform:translateX(-24px) scale(.78)}to{opacity:1;transform:none}}
+@keyframes safwo-face-right{from{opacity:0;transform:translateX(24px) scale(.78)}to{opacity:1;transform:none}}
+@keyframes safwo-s-in{from{opacity:0;transform:scale(.55) rotate(-8deg)}to{opacity:1;transform:none}}
+@keyframes safwo-shine{from{opacity:0}to{opacity:.8}}
+@keyframes safwo-ground{0%{opacity:0;transform:scaleX(.45)}65%{opacity:1;transform:scaleX(1.08)}100%{opacity:1;transform:scaleX(1)}}
+@keyframes safwo-letter{to{opacity:1;transform:none}}
+@keyframes safwo-games-in{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+#safwo-splash *{animation:none!important}
+#safwo-splash .safwo-stage,#safwo-splash .safwo-face,#safwo-splash .safwo-s-group,#safwo-splash .safwo-word span,#safwo-splash .safwo-games{opacity:1;transform:none}
+}
+</style>
+<div class="safwo-stage" aria-hidden="true">
+<svg class="safwo-mark" viewBox="0 0 240 240">
+<defs>
+<linearGradient id="safwo-top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe29a"/><stop offset=".55" stop-color="#ffd166"/><stop offset="1" stop-color="#f4a261"/></linearGradient>
+<linearGradient id="safwo-left" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2dd4bf"/><stop offset=".58" stop-color="#14b8a6"/><stop offset="1" stop-color="#0f766e"/></linearGradient>
+<linearGradient id="safwo-right" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fda4af"/><stop offset=".52" stop-color="#fb7185"/><stop offset="1" stop-color="#e11d48"/></linearGradient>
+<linearGradient id="safwo-edge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+<polygon class="safwo-face safwo-face-top" points="120,18 205,66 120,114 35,66" fill="url(#safwo-top)"/>
+<polygon class="safwo-face safwo-face-left" points="35,66 120,114 120,216 35,168" fill="url(#safwo-left)"/>
+<polygon class="safwo-face safwo-face-right" points="205,66 120,114 120,216 205,168" fill="url(#safwo-right)"/>
+<polygon class="safwo-shine" points="120,25 190,65 120,104 58,68"/>
+<path d="M120 114 L120 216" stroke="rgba(33,49,61,.42)" stroke-width="4"/>
+<g class="safwo-s-group">
+<path class="safwo-s-shadow" d="M163 68 H91 V105 L151 132 V169 H77"/>
+<path class="safwo-s-outline" d="M163 68 H91 V105 L151 132 V169 H77"/>
+<path class="safwo-s" d="M163 68 H91 V105 L151 132 V169 H77"/>
+</g>
+</svg>
+<div class="safwo-ground"></div>
+</div>
+<div class="safwo-word" aria-hidden="true"><span>S</span><span>A</span><span>F</span><span>W</span><span>O</span></div>
+<div class="safwo-games" aria-hidden="true">GAMES</div>
+</div>
+<noscript><style>#safwo-splash{display:none!important}</style></noscript>
+<script id="safwo-splash-script">
+(function(){"use strict";
+var el=document.getElementById("safwo-splash");if(!el)return;
+var reduced=false;try{reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
+var done=false;
+function hide(){if(done)return;done=true;el.classList.add("safwo-hide");setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el)},300)}
+el.addEventListener("pointerdown",hide);
+window.addEventListener("keydown",hide,{once:true});
+setTimeout(hide,reduced?450:1500);
+window.__safwoSplashHide=hide;
+})();
+</script>
+
     <div id="root">
       <div id="boot-fallback" dir="ltr" style="font-family:system-ui,'Segoe UI',Tahoma,Arial,sans-serif;background:#e3f4ff;color:#263238;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;box-sizing:border-box">
         <div style="font-size:44px" aria-hidden="true">🪢🎮</div>
@@ -484,8 +560,8 @@ var settings={sfxVolume:80,controlScale:100,vibration:true};
 try{Object.assign(settings,JSON.parse(localStorage.getItem("ropely-settings")||"{}"))}catch(e){}
 function saveSettings(){try{localStorage.setItem("ropely-settings",JSON.stringify(settings))}catch(e){}}
 var L={
- en:{settings:"Settings",language:"Language",sfx:"Sound effects",volume:"Volume",mic:"Microphone",speaker:"Speaker",reconnect:"Reconnect voice",controls:"Control size",vibration:"Vibration",fullscreen:"Fullscreen",install:"iPhone install",apk:"Android APK",name:"Player name",reset:"Reset progress & settings",privacy:"Voice is never recorded.",close:"Close",on:"On",off:"Off",notInRoom:"Join a room first",confirmReset:"Reset progress and settings?",installed:"Installed"},
- ar:{settings:"الإعدادات",language:"اللغة",sfx:"المؤثرات",volume:"الصوت",mic:"المايك",speaker:"السماعة",reconnect:"إعادة توصيل الصوت",controls:"حجم التحكم",vibration:"الاهتزاز",fullscreen:"ملء الشاشة",install:"تثبيت آيفون",apk:"APK أندرويد",name:"اسم اللاعب",reset:"إعادة ضبط التقدم والإعدادات",privacy:"الصوت لا يُسجل.",close:"إغلاق",on:"شغال",off:"مقفول",notInRoom:"ادخل أوضة الأول",confirmReset:"إعادة ضبط التقدم والإعدادات؟",installed:"مثبتة"}
+ en:{settings:"Settings",language:"Language",sfx:"Sound effects",volume:"Volume",mic:"Microphone",speaker:"Speaker",reconnect:"Reconnect voice",controls:"Control size",vibration:"Vibration",fullscreen:"Fullscreen",install:"iPhone install",apk:"Android APK",name:"Player name",reset:"Reset progress & settings",privacy:"Voice is never recorded.",close:"Close",on:"On",off:"Off",notInRoom:"Join a room first",confirmReset:"Reset progress and settings?",installed:"Installed",version:"Version",checkUpdates:"Check for updates",checking:"Checking…",upToDate:"Up to date ✓",updateAvailable:"Update available 🎉",checkFailed:"Couldn't check. Try again."},
+ ar:{settings:"الإعدادات",language:"اللغة",sfx:"المؤثرات",volume:"الصوت",mic:"المايك",speaker:"السماعة",reconnect:"إعادة توصيل الصوت",controls:"حجم التحكم",vibration:"الاهتزاز",fullscreen:"ملء الشاشة",install:"تثبيت آيفون",apk:"APK أندرويد",name:"اسم اللاعب",reset:"إعادة ضبط التقدم والإعدادات",privacy:"الصوت لا يُسجل.",close:"إغلاق",on:"شغال",off:"مقفول",notInRoom:"ادخل أوضة الأول",confirmReset:"إعادة ضبط التقدم والإعدادات؟",installed:"مثبتة",version:"الإصدار",checkUpdates:"التحقق من التحديثات",checking:"جارٍ التحقق…",upToDate:"محدّثة ✓",updateAvailable:"تحديث متاح 🎉",checkFailed:"تعذر التحقق. جرّب تاني."}
 };
 var COLOR_EN={"الأزرق":"Blue","الأحمر":"Red","الأخضر":"Green","الأصفر":"Yellow","البنفسجي":"Purple"};
 var COLOR_AR={"Blue":"الأزرق","Red":"الأحمر","Green":"الأخضر","Yellow":"الأصفر","Purple":"البنفسجي"};
@@ -707,6 +783,24 @@ function renderSettings(){
  try{nameInput.value=localStorage.getItem("ropely-player-name")||""}catch(e){}
  nameInput.onchange=function(){try{localStorage.setItem("ropely-player-name",nameInput.value.trim())}catch(e){}restoreName()};
  card.appendChild(row(L[lang].name,nameInput));
+ var versionName=(window.__ropelyVersion&&window.__ropelyVersion.name)||"1.7";
+ var versionControl;
+ if(platform==="itch"||platform==="crazygames"){versionControl=el("span",versionName,"font-weight:900;color:#475569")}
+ else{
+  versionControl=el("button",L[lang].checkUpdates,btnCss);versionControl.type="button";versionControl.dataset.updateCheck="1";
+  versionControl.onclick=function(){
+   versionControl.disabled=true;versionControl.textContent=L[lang].checking;
+   var done=function(result){
+    versionControl.disabled=false;
+    if(result&&result.status==="update")versionControl.textContent=L[lang].updateAvailable;
+    else if(result&&result.status==="current")versionControl.textContent=L[lang].upToDate;
+    else versionControl.textContent=L[lang].checkFailed;
+   };
+   if(window.__ropelyCheckUpdate)window.__ropelyCheckUpdate(true).then(done).catch(function(){done(null)});
+   else done(null);
+  };
+ }
+ card.appendChild(row(L[lang].version+" "+versionName,versionControl));
  var reset=el("button",L[lang].reset,btnCss+";background:#fecaca");reset.onclick=function(){if(!confirm(L[lang].confirmReset))return;["park-unlocked","park-practice-all","park-public-room","park-sfx","ropely-settings","ropely-lang","ropely-player-name"].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});location.reload()};
  card.appendChild(row(L[lang].reset,reset));
  var priv=el("p","","margin:12px 0 0;text-align:center;font-weight:800;color:#475569");priv.append(document.createTextNode(L[lang].privacy+" "));var privLink=el("a",lang==="ar"?"الخصوصية":"Privacy","color:#15803d;text-decoration:underline");privLink.href="privacy.html";privLink.target="_blank";privLink.rel="noopener";priv.appendChild(privLink);card.appendChild(priv);
@@ -956,40 +1050,99 @@ window.__ropelyNormalizeCode=normalizeCode;
 
 <script id="ropely-update-check">
 (function(){"use strict";
-window.__ropelyVersion={code:4,name:"1.3"};
-var shown=false;
+window.__ropelyVersion={code:8,name:"1.7"};
+var shown=false,checking=null,lastCheck=0,retryTimer=0,pendingRemote=null;
 function lang(){return window.__ropelyLang==="ar"?"ar":"en"}
-function show(remote){
- if(document.querySelector("#root canvas")){setTimeout(function(){show(remote)},5000);return}
- if(shown||sessionStorage.getItem("ropely-update-later")==String(remote.code))return;shown=true;
+function platform(){return window.__ropelyPlatform||((window.RopelyAndroid||/ROPELYAndroid/.test(navigator.userAgent||"")||location.protocol==="file:")?"android":"web")}
+function isGameplay(){
+ var b=document.querySelector("#root button[aria-label='Jump'],#root button[aria-label='نط'],#root [aria-label='Movement joystick'],#root [aria-label='جويستك الحركة']");
+ if(!b)return false;
+ var r=b.getBoundingClientRect();return r.width>0&&r.height>0;
+}
+function snoozed(remote){
+ try{
+  var raw=localStorage.getItem("ropely-update-later");if(!raw)return false;
+  var v=JSON.parse(raw);return Number(v.code)===Number(remote.code)&&Number(v.until)>Date.now();
+ }catch(e){return false}
+}
+function show(remote,force){
+ pendingRemote=remote;
+ if(!force&&isGameplay()){setTimeout(function(){if(pendingRemote)show(pendingRemote,false)},5000);return false}
+ if(document.getElementById("ropely-update-bar")){shown=true;return true}
+ if(!force&&snoozed(remote))return false;
+ shown=true;
  var ar=lang()==="ar";
- var bar=document.createElement("div");bar.id="ropely-update-bar";bar.dir=ar?"rtl":"ltr";
+ var bar=document.createElement("div");bar.id="ropely-update-bar";bar.dataset.noI18n="1";bar.dir=ar?"rtl":"ltr";
  bar.style.cssText="position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));z-index:10003;width:min(92vw,430px);background:#fff;color:#263238;border:3px solid #263238;border-radius:20px;padding:12px 14px;box-shadow:0 6px 0 #263238;font:800 14px/1.4 system-ui,-apple-system,'Segoe UI',Tahoma,Arial,sans-serif;text-align:center;box-sizing:border-box";
- var msg=document.createElement("div");msg.textContent=ar?"تحديث جديد متاح 🎉":"New update available 🎉";bar.appendChild(msg);
+ var msg=document.createElement("div");msg.textContent=(ar?"تحديث جديد متاح 🎉":"New update available 🎉")+(remote.name?" — "+remote.name:"");bar.appendChild(msg);
  var row=document.createElement("div");row.style.cssText="display:flex;gap:8px;justify-content:center;margin-top:9px";
  var upd=document.createElement("button");upd.type="button";upd.textContent=ar?"حدّث الآن":"Update now";
  upd.style.cssText="min-height:42px;border:2px solid #263238;border-radius:999px;background:#22c55e;color:#fff;padding:7px 16px;font-weight:900;cursor:pointer";
  upd.onclick=function(){
-   var platform=window.__ropelyPlatform||"web";
-   if(platform==="android"){window.location.href=remote.apk||"https://ropely.cc.cd/ropely.apk";return}
+   if(platform()==="android"){
+    var apkUrl="https://ropely.cc.cd/ropely.apk";
+    upd.disabled=true;upd.textContent=ar?"جارٍ التنزيل…":"Downloading…";
+    msg.textContent=ar?"جارٍ تنزيل التحديث…":"Downloading update…";
+    var started=false;
+    try{
+     if(window.RopelyAndroid&&typeof window.RopelyAndroid.downloadUpdate==="function")started=!!window.RopelyAndroid.downloadUpdate(apkUrl);
+     else {window.location.href=apkUrl;started=true}
+    }catch(e){started=false}
+    if(started){
+     msg.textContent=ar?"بدأ التنزيل — افتح إشعار التنزيل للتثبيت":"Download started — open the download notification to install";
+     upd.textContent=ar?"بدأ التنزيل":"Downloading…";
+    }else{
+     msg.textContent=ar?"معرفناش ننزّل التحديث":"Couldn't download the update";
+     upd.disabled=false;upd.textContent=ar?"جرّب تاني":"Retry";
+    }
+    return;
+   }
    if("serviceWorker" in navigator){navigator.serviceWorker.getRegistration().then(function(reg){if(reg){reg.update().catch(function(){});if(reg.waiting)reg.waiting.postMessage({type:"SKIP_WAITING"})}setTimeout(function(){location.reload()},600)}).catch(function(){location.reload()})}
    else location.reload();
  };
  var later=document.createElement("button");later.type="button";later.textContent=ar?"بعدين":"Later";
  later.style.cssText="min-height:42px;border:2px solid #263238;border-radius:999px;background:#fff;color:#263238;padding:7px 16px;font-weight:900;cursor:pointer";
- later.onclick=function(){try{sessionStorage.setItem("ropely-update-later",String(remote.code))}catch(e){}bar.remove()};
- row.append(upd,later);bar.appendChild(row);document.body.appendChild(bar);
+ later.onclick=function(){
+   try{localStorage.setItem("ropely-update-later",JSON.stringify({code:Number(remote.code),until:Date.now()+6*60*60*1000}))}catch(e){}
+   try{sessionStorage.removeItem("ropely-update-later")}catch(e){}
+   shown=false;bar.remove();
+ };
+ row.append(upd,later);bar.appendChild(row);document.body.appendChild(bar);return true;
 }
-function check(){
- var platform=window.__ropelyPlatform||"web";
- if(platform==="itch"||platform==="crazygames")return;
- var url=platform==="android"?"https://ropely.cc.cd/version.json":"version.json";
- fetch(url,{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(remote){
-   if(remote&&Number(remote.code)>window.__ropelyVersion.code)show(remote);
- }).catch(function(){});
+function check(manual){
+ var p=platform();
+ if(p==="itch"||p==="crazygames")return Promise.resolve({status:"unavailable"});
+ if(checking)return checking;
+ var now=Date.now();
+ if(!manual&&now-lastCheck<5000)return Promise.resolve({status:"throttled"});
+ lastCheck=now;
+ var base=p==="android"?"https://ropely.cc.cd/version.json":"version.json";
+ var url=base+(base.indexOf("?")===-1?"?":"&")+"t="+now;
+ checking=fetch(url,{cache:"no-store",credentials:"omit",mode:"cors"}).then(function(r){
+   if(!r.ok)throw new Error("version "+r.status);return r.json();
+ }).then(function(remote){
+   checking=null;
+   if(!remote||!isFinite(Number(remote.code)))throw new Error("bad version");
+   if(Number(remote.code)>window.__ropelyVersion.code){show(remote,!!manual);return{status:"update",remote:remote}}
+   pendingRemote=null;var bar=document.getElementById("ropely-update-bar");if(bar)bar.remove();shown=false;
+   return{status:"current",remote:remote};
+ }).catch(function(err){
+   checking=null;
+   if(!manual&&!retryTimer){retryTimer=setTimeout(function(){retryTimer=0;check(false)},10000)}
+   return{status:"error",error:String(err&&err.message||err)};
+ });
+ return checking;
 }
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(check,2500)});else setTimeout(check,2500);
+function autoCheck(){check(false)}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",autoCheck);else autoCheck();
+window.addEventListener("pageshow",autoCheck);
+window.addEventListener("focus",autoCheck);
+window.addEventListener("online",autoCheck);
+document.addEventListener("visibilitychange",function(){if(!document.hidden)autoCheck()});
+setInterval(autoCheck,5*60*1000);
 window.__ropelyCheckUpdate=check;
+window.__ropelyShowUpdate=show;
+window.__ropelyDownloadUpdate=function(){var b=document.querySelector("#ropely-update-bar button");if(b)b.click();return !!b};
 })();
 </script>
 </body>
